@@ -29,7 +29,7 @@ Running : WSL-ubuntu
 + [x] 1. [sem / lock / cond](./doc/1_lock.md)
 + [x] 2. [block_queue](./doc/2_block_queue.md)
 + [x] 3. [log](./doc/3_log.md)
-+ [x] 4. [sql pool && RAII interface](./doc/sql_connection_pool.md)
++ [x] 4. [sql pool && RAII interface](./doc/4_sql_connection_pool.md)
 + [x] 5. [lst_timer](./doc/5_lst_timer.md)
 + [x] 6. [utils](./doc/6_utils.md)
 + [x] 7. [threadpool](./doc/7_threadpool.md)
@@ -39,6 +39,8 @@ Running : WSL-ubuntu
 ## Ref
 
 https://beej-zhcn.netdpi.net/
+
+https://github.com/akerdi/epoll_socket.git
 
 https://github.com/akerdi/sigAttachEpoll_sample
 

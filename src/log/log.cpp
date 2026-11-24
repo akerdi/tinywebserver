@@ -71,11 +71,11 @@ void Log::write_log(int level, const char* format, ...) {
     }
       break;
     case 2: {
-      strcpy(s, "[INFO]:");
+      strcpy(s, "[WARNING]:");
     }
       break;
     case 3: {
-      strcpy(s, "[INFO]:");
+      strcpy(s, "[FATAL]:");
     }
       break;
     default: {

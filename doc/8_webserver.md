@@ -2,7 +2,10 @@
 
 WebServer 监听用户连接采用LT模式，主线程监听用户的连接，并将用户连接加入时间链表。
 
-当前连接(accept)成功的用户将其加入EPOLLIN 复用IO中等待请求的信息。主线程读取用户输入，然后异步线程池执行任务生成结果数据，再将IO状态改为EPOLLOUT后将其返回用户，这种模式成为Proactor模式。
+当前连接(accept)成功的用户将其加入EPOLLIN 复用IO中等待请求的信息。主线程读取用户输入，然后异步线程池执行任务生成结果数据，再将IO状态改为EPOLLOUT后将其返回用户，这种模式称为Reactor模式。
+
+> 对比Reactor 的Proactor, 区别在于Reactor 是事件就绪通知; Proactor 进一步将数据都准备好的**数据就绪通知**(Proactor 提前给空间接收数据).
+> 目前Linux 都是原生支持Reactor, 然后基于Reactor 之上封装模拟了Proactor!
 
 ![参考图](./assets/webserver.jpg)
 
@@ -323,7 +326,7 @@ template <class T> bool WebServer<T>::dealclientdata() {
 }
 ```
 
-以上通过实现对socket的相关操作，流程化事件循环完成Proactor+LT模式的监听。
+以上通过实现对socket的相关操作，流程化事件循环完成Reactor+LT模式的监听。
 
 ## 测试
 
