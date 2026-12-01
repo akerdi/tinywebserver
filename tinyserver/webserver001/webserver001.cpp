@@ -68,7 +68,7 @@ void WebServer001::add_timer(int fd, sockaddr_in& address) {
 
     m_timer_lst.add_timer(timer);
     u_user_count++;
-    std::cout << "new client(total: " << u_user_count << "), fd: " << fd << std::endl;
+    std::cout << "WebServer001 - add_timer new client(total: " << u_user_count << "), fd: " << fd << std::endl;
 }
 void WebServer001::adjust_timer(int fd) {
     timer_item* timer = users_timer[fd].timer;
@@ -76,7 +76,7 @@ void WebServer001::adjust_timer(int fd) {
         time_t t = time(NULL);
         timer->expire = t + 1*TIMESLOT;
         m_timer_lst.adjust_timer(timer);
-        std::cout << "time adjust: " << timer->user_data->sockfd << std::endl;
+        std::cout << "WebServer001 - adjust_timer: " << timer->user_data->sockfd << std::endl;
     }
 }
 void WebServer001::deal_timer(int fd) {
@@ -84,7 +84,7 @@ void WebServer001::deal_timer(int fd) {
     if (timer) {
         timer->cb_func(timer->user_data);
         m_timer_lst.deal_timer(timer);
-        std::cout << "time deal_timer: " << timer->user_data->sockfd << std::endl;
+        std::cout << "WebServer001 - deal_timer: " << timer->user_data->sockfd << std::endl;
     }
 }
 
@@ -93,7 +93,7 @@ void WebServer001::cb_func(client_data* user_data) {
     close(user_data->sockfd);
 
     u_user_count--;
-    std::cout << "already epoll del sockfd(also close it): " << user_data->sockfd << std::endl;
+    std::cout << "epoll del sockfd(also close it): " << user_data->sockfd << std::endl;
 }
 
 int WebServer001::u_epollfd = -1;

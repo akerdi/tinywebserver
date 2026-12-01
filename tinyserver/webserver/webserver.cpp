@@ -134,7 +134,6 @@ void WebServer::eventLoop() {
         }
         if (timeout) {
             timer_handler();
-            std::cout << "time tick" << std::endl;
             timeout = false;
         }
     }
@@ -264,7 +263,6 @@ void WebServer::sig_handler(int sig) {
 }
 
 void WebServer::timer_handler() {
-    // timer_lst.tick();
     alarm(TIMESLOT);
 }
 

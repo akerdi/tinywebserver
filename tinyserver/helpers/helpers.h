@@ -15,7 +15,7 @@ public:
     }
     /**
      * sockfd: dst fd
-     * is_linger: 
+     * is_linger:
      *  true:   linger ON
      *  false:  linger OFF
      */

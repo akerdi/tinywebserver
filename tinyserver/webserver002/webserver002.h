@@ -2,10 +2,9 @@
 #define WebSERVER002_H
 
 #include "webserver001.h"
+#include "threadpoolv2.h"
 
-#include "threadpool.h"
-
-template<class T, class U = threadpool<T>>
+template<class T, class U = threadpoolv2<T>>
 class WebServer002: public WebServer001 {
 public:
     WebServer002();
