@@ -34,14 +34,12 @@ protected:
     virtual int dealwithtimer(int sockfd);
     virtual int dealwithread(int sockfd);
     virtual int dealwithwrite(int sockfd);
-    
-
 public:
     /**
      * epoll 中增加fd 的event
      * EPOLL_CTL_ADD: EPOLLIN | EPOLLRDHUP | EPOLLERR
      */
-    int epollAddfd(int epollfd, int dstfd);\
+    int epollAddfd(int epollfd, int dstfd);
     /**
      * 添加SIGNAL便捷方法
      * 目前添加有SIGNAL:

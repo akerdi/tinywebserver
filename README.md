@@ -8,7 +8,19 @@ IDE     : VSCode
 Running : WSL-ubuntu
 ```
 
+## 运行
+
+推荐在 WSL 启动vscode中运行:
+
+1. cp .vscode/launch.example.json .vscode/launch.json
+2. cp .vscode/tasks.example.json .vscode/tasks.json
+3. 按F5 运行
+
 ## 教程
+
+学习基于渐进式, 比如基础的 `WebServer.cpp` 实现最基础的 socket / bind / listen, 将得到的socketfd 加到epoll 中实现Eventloop 循环, 并实现最基础alarm 定时器响应到Eventloop 中.
+
+接下来每个子模块依次往里添加新的功能, 新的特性等.
 
 请阅览 [lesson](./lesson)
 

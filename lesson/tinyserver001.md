@@ -21,36 +21,35 @@ int WebServer::socketListen(int port) {
     ret = Helpers::setSocketLinger(sockfd, true);
     if (ret != 0) {
         perror("socketListen - setsockopt SO_LINGER");
+        close(sockfd);
         return -2;
     }
     // 设置socket 重启(服务重启), 申请重复使用port 而不是报错
     ret = Helpers::setSocketReuseaddr(sockfd);
     if (ret != 0) {
         perror("socketListen - setsockopt SO_REUSEADDR");
+        close(sockfd);
         return -3;
     }
 
     // 开始绑定socket
     struct sockaddr_in address;
+    memset(&address, 0, sizeof(address));
     address.sin_family = AF_INET;
     address.sin_port = htons(port);
     address.sin_addr.s_addr = htonl(INADDR_ANY);
     ret = bind(sockfd, (struct sockaddr*)&address, sizeof(address));
     if (ret != 0) {
         perror("socketListen - bind");
+        close(sockfd);
         return -4;
     }
     // 开启listen
     ret = listen(sockfd, 5);
     if (ret != 0) {
         perror("socketListen - listen");
+        close(sockfd);
         return -5;
-    }
-    // 服务端fd 设置为nonblock
-    ret = Helpers::setnonblock(sockfd);
-    if (ret != 0) {
-        perror("socketListen - set socket nonblock");
-        return -6;
     }
     return sockfd;
 }
@@ -77,11 +76,12 @@ int WebServer::epollAddfd(int epollfd, int dstfd) {
 }
 ```
 
-## 线程间socket 通信功能
+## 信号通知socket 通信功能
 
-创建一个线程间辅助通信的socketpair, 他接受`int (&pair)[2]`, 一个用于发送一个用于接收:
+创建一个信号通知辅助通信的socketpair, 它接受`int (&pair)[2]`, 一个用于发送一个用于接收:
 
-当 `SIGALRM` 回调 -> `send(pair[1], ...)` -> `epoll_wait` 的 `pair[0]` 接收到信息:
+当 `SIGALRM` 回调 -> `send(pair[1], ...)` -> `epoll_wait` 返回 -1/EINTR -> \
+continue -> 下一次 epoll_wait 报告 `pair[0]` -> dealwithsignal() 接收到信息:
 
 ```cpp
 int WebServer::unixSocketInit(int (&pairFd)[2]) {
@@ -99,15 +99,22 @@ int WebServer::setupAll(int port) {
     if (serverfd < 0) {
         return -1;
     }
+    // 服务端fd 设置为nonblock
+    int ret = Helpers::setnonblock(serverfd);
+    if (ret != 0) {
+        perror("socketListen - set socket nonblock");
+        close(serverfd);
+        return -6;
+    }
     m_serverfd = serverfd;
     // 2. epoll init
     int epollfd = epollInit();
     if (epollfd < 0) {
         return -1;
     }
-    m_epollfd = epollfd;
+    u_epollfd = m_epollfd = epollfd;
     // 3. server socket 加到epoll 中
-    int ret = epollAddfd(epollfd, serverfd);
+    ret = epollAddfd(epollfd, serverfd);
     if (ret < 0) {
         perror("setupAll - epollAddfd server socket");
         return -1;
@@ -127,7 +134,7 @@ int WebServer::setupAll(int port) {
     // 6. 线程间通信发信端设置为nonblock
     ret = Helpers::setnonblock(u_unixfd[1]);
     if (ret != 0) {
-        perror("socketListen - set socket nonblock");
+        perror("setupAll  - set socket nonblock");
         return -1;
     }
     // 7. 设置信号
@@ -170,27 +177,26 @@ void WebServer::eventLoop() {
             break;
         }
         for (int i = 0; i < n; i++) {
-            int sockfd = events->data.fd;
+            int sockfd = events[i].data.fd;
             // 判断是否对端关闭了
-            if (events->events & (EPOLLERR | EPOLLHUP | EPOLLRDHUP)) {
-                // dealtimer
-            } else if (m_serverfd == sockfd) {
-                // dealclientdata
-            } else if (events->events & EPOLLIN) {
+            if (m_serverfd == sockfd) {
+                dealwithconnection();
+            } else if (events[i].events & (EPOLLERR | EPOLLHUP | EPOLLRDHUP)) {
+                dealwithtimer(sockfd);
+            } else if (events[i].events & EPOLLIN) {
                 if (sockfd == u_unixfd[0]) {
                     if (dealwithsignal(timeout, stop_server) != 0) {
                         std::cerr << "deal signal falure!" << std::endl;
                     }
                 } else {
-                    // dealwithread
+                    dealwithread(sockfd);
                 }
-            } else if (events->events & EPOLLOUT) {
-                // dealwithwrite
+            } else if (events[i].events & EPOLLOUT) {
+                dealwithwrite(sockfd);
             }
         }
         if (timeout) {
             timer_handler();
-            std::cout << "time tick" << std::endl;
             timeout = false;
         }
     }
@@ -220,15 +226,15 @@ void WebServer::sig_handler(int sig) {
 }
 ```
 
-这个回调只做了一件事, 就是直接使用 `unixFd[1]` 来发送回调回来的事件code.
+这个回调只做了一件事, 就是直接使用 `u_unixfd[1]` 来发送回调回来的事件code.
 
-`unixFd[0]` 和 `unixFd[1]` 这一对pairFd, 用来发送和接收信息. 而unixFd[0] 又是注册进epoll中的, 所以数据最终都是流向eventLoop 集中处理.
+`u_unixfd[0]` 和 `u_unixfd[1]` 这一对pairFd, 用来发送和接收信息. 而unixFd[0] 又是注册进epoll中的, 所以数据最终都是流向eventLoop 集中处理.
 
 dealwithsignal 中, 我们知道来源sockfd 就是 `u_unixfd[0]`, 也就是信号接收器, 那么依次判别接收到的字符, 是否是对应的 SIGALRM 还是 SIGTERM 来对 timeout / stop_server 进行设置:
 
 ```cpp
 int WebServer::dealwithsignal(bool& timeout, bool& stop_server) {
-    static char msg[512];
+    char msg[512];
     int n = recv(u_unixfd[0], msg, sizeof(msg)-1, 0);
     if (n < 0) {
         return -1;

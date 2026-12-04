@@ -7,6 +7,7 @@
 #include <signal.h>
 #include <errno.h>
 #include <iostream>
+#include <string.h>
 
 #include "helpers.h"
 
@@ -17,11 +18,17 @@ WebServer::~WebServer() {
 }
 
 int WebServer::setupAll(int port) {
-
     // 1. server socket
     int serverfd = socketListen(port);
     if (serverfd < 0) {
         return -1;
+    }
+    // 服务端fd 设置为nonblock
+    int ret = Helpers::setnonblock(serverfd);
+    if (ret != 0) {
+        perror("socketListen - set socket nonblock");
+        close(serverfd);
+        return -6;
     }
     m_serverfd = serverfd;
     // 2. epoll init
@@ -31,7 +38,7 @@ int WebServer::setupAll(int port) {
     }
     u_epollfd = m_epollfd = epollfd;
     // 3. server socket 加到epoll 中
-    int ret = epollAddfd(epollfd, serverfd);
+    ret = epollAddfd(epollfd, serverfd);
     if (ret < 0) {
         perror("setupAll - epollAddfd server socket");
         return -1;
@@ -51,7 +58,7 @@ int WebServer::setupAll(int port) {
     // 6. 线程间通信发信端设置为nonblock
     ret = Helpers::setnonblock(u_unixfd[1]);
     if (ret != 0) {
-        perror("socketListen - set socket nonblock");
+        perror("setupAll  - set socket nonblock");
         return -1;
     }
     // 7. 设置信号
@@ -69,7 +76,7 @@ int WebServer::setupAll(int port) {
 
 
 int WebServer::dealwithsignal(bool& timeout, bool& stop_server) {
-    static char msg[512];
+    char msg[512];
     int n = recv(u_unixfd[0], msg, sizeof(msg)-1, 0);
     if (n < 0) {
         return -1;
@@ -137,6 +144,7 @@ void WebServer::eventLoop() {
             timeout = false;
         }
     }
+    // 重置所有socket 资源
     resetSoketResource();
 }
 
@@ -185,36 +193,35 @@ int WebServer::socketListen(int port) {
     ret = Helpers::setSocketLinger(sockfd, true);
     if (ret != 0) {
         perror("socketListen - setsockopt SO_LINGER");
+        close(sockfd);
         return -2;
     }
     // 设置socket 重启(服务重启), 申请重复使用port 而不是报错
     ret = Helpers::setSocketReuseaddr(sockfd);
     if (ret != 0) {
         perror("socketListen - setsockopt SO_REUSEADDR");
+        close(sockfd);
         return -3;
     }
 
     // 开始绑定socket
     struct sockaddr_in address;
+    memset(&address, 0, sizeof(address));
     address.sin_family = AF_INET;
     address.sin_port = htons(port);
     address.sin_addr.s_addr = htonl(INADDR_ANY);
     ret = bind(sockfd, (struct sockaddr*)&address, sizeof(address));
     if (ret != 0) {
         perror("socketListen - bind");
+        close(sockfd);
         return -4;
     }
     // 开启listen
     ret = listen(sockfd, 5);
     if (ret != 0) {
         perror("socketListen - listen");
+        close(sockfd);
         return -5;
-    }
-    // 服务端fd 设置为nonblock
-    ret = Helpers::setnonblock(sockfd);
-    if (ret != 0) {
-        perror("socketListen - set socket nonblock");
-        return -6;
     }
     return sockfd;
 }
