@@ -6,14 +6,17 @@
 #include "threadpoolv2.h"
 
 int startServer() {
-    std::cout << "startServer" << std::endl;
+    std::cout << "startServer..." << std::endl;
 
-    WebServer002<http_conn, threadpoolv2<http_conn>> server;
-    int ret = server.setupAll(18000);
+    WebServer002<http_conn2, threadpoolv2<http_conn2>> server;
+    int port = 18000;
+    int ret = server.setupAll(port);
     if (ret != 0) {
         std::cerr << "server setupAll error!" << std::endl;
         return -1;
     }
+    std::cout << "port: " << port << std::endl;
+
     server.eventLoop();
     return 0;
 }
