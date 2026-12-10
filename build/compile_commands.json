@@ -1,0 +1,56 @@
+[
+{
+  "directory": "/home/akerdi/prjs/learn/mymuduo/build",
+  "command": "/usr/bin/g++ -Dmymuduo_EXPORTS   -g -std=c++11 -g -fPIC -o CMakeFiles/mymuduo.dir/Channel.cpp.o -c /home/akerdi/prjs/learn/mymuduo/Channel.cpp",
+  "file": "/home/akerdi/prjs/learn/mymuduo/Channel.cpp",
+  "output": "CMakeFiles/mymuduo.dir/Channel.cpp.o"
+},
+{
+  "directory": "/home/akerdi/prjs/learn/mymuduo/build",
+  "command": "/usr/bin/g++ -Dmymuduo_EXPORTS   -g -std=c++11 -g -fPIC -o CMakeFiles/mymuduo.dir/DefaultPoller.cpp.o -c /home/akerdi/prjs/learn/mymuduo/DefaultPoller.cpp",
+  "file": "/home/akerdi/prjs/learn/mymuduo/DefaultPoller.cpp",
+  "output": "CMakeFiles/mymuduo.dir/DefaultPoller.cpp.o"
+},
+{
+  "directory": "/home/akerdi/prjs/learn/mymuduo/build",
+  "command": "/usr/bin/g++ -Dmymuduo_EXPORTS   -g -std=c++11 -g -fPIC -o CMakeFiles/mymuduo.dir/EPollPoller.cpp.o -c /home/akerdi/prjs/learn/mymuduo/EPollPoller.cpp",
+  "file": "/home/akerdi/prjs/learn/mymuduo/EPollPoller.cpp",
+  "output": "CMakeFiles/mymuduo.dir/EPollPoller.cpp.o"
+},
+{
+  "directory": "/home/akerdi/prjs/learn/mymuduo/build",
+  "command": "/usr/bin/g++ -Dmymuduo_EXPORTS   -g -std=c++11 -g -fPIC -o CMakeFiles/mymuduo.dir/EventLoop.cpp.o -c /home/akerdi/prjs/learn/mymuduo/EventLoop.cpp",
+  "file": "/home/akerdi/prjs/learn/mymuduo/EventLoop.cpp",
+  "output": "CMakeFiles/mymuduo.dir/EventLoop.cpp.o"
+},
+{
+  "directory": "/home/akerdi/prjs/learn/mymuduo/build",
+  "command": "/usr/bin/g++ -Dmymuduo_EXPORTS   -g -std=c++11 -g -fPIC -o CMakeFiles/mymuduo.dir/InetAddress.cpp.o -c /home/akerdi/prjs/learn/mymuduo/InetAddress.cpp",
+  "file": "/home/akerdi/prjs/learn/mymuduo/InetAddress.cpp",
+  "output": "CMakeFiles/mymuduo.dir/InetAddress.cpp.o"
+},
+{
+  "directory": "/home/akerdi/prjs/learn/mymuduo/build",
+  "command": "/usr/bin/g++ -Dmymuduo_EXPORTS   -g -std=c++11 -g -fPIC -o CMakeFiles/mymuduo.dir/Logger.cpp.o -c /home/akerdi/prjs/learn/mymuduo/Logger.cpp",
+  "file": "/home/akerdi/prjs/learn/mymuduo/Logger.cpp",
+  "output": "CMakeFiles/mymuduo.dir/Logger.cpp.o"
+},
+{
+  "directory": "/home/akerdi/prjs/learn/mymuduo/build",
+  "command": "/usr/bin/g++ -Dmymuduo_EXPORTS   -g -std=c++11 -g -fPIC -o CMakeFiles/mymuduo.dir/Poller.cpp.o -c /home/akerdi/prjs/learn/mymuduo/Poller.cpp",
+  "file": "/home/akerdi/prjs/learn/mymuduo/Poller.cpp",
+  "output": "CMakeFiles/mymuduo.dir/Poller.cpp.o"
+},
+{
+  "directory": "/home/akerdi/prjs/learn/mymuduo/build",
+  "command": "/usr/bin/g++ -Dmymuduo_EXPORTS   -g -std=c++11 -g -fPIC -o CMakeFiles/mymuduo.dir/TcpServer.cpp.o -c /home/akerdi/prjs/learn/mymuduo/TcpServer.cpp",
+  "file": "/home/akerdi/prjs/learn/mymuduo/TcpServer.cpp",
+  "output": "CMakeFiles/mymuduo.dir/TcpServer.cpp.o"
+},
+{
+  "directory": "/home/akerdi/prjs/learn/mymuduo/build",
+  "command": "/usr/bin/g++ -Dmymuduo_EXPORTS   -g -std=c++11 -g -fPIC -o CMakeFiles/mymuduo.dir/Timestamp.cpp.o -c /home/akerdi/prjs/learn/mymuduo/Timestamp.cpp",
+  "file": "/home/akerdi/prjs/learn/mymuduo/Timestamp.cpp",
+  "output": "CMakeFiles/mymuduo.dir/Timestamp.cpp.o"
+}
+]
