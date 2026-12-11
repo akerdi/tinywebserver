@@ -27,7 +27,7 @@ EPollPoller::~EPollPoller() {
 }
 
 Timestamp EPollPoller::poll(int timeouts, ChannelList* activeChannels) {
-    LOG_INFO("func=%s => fd total count: %d\n", channels_.size());
+    LOG_INFO("func=%s => fd total count: %lu \n", __FUNCTION__, channels_.size());
     int numEvents = epoll_wait(epollfd_, &*events_.begin(), static_cast<int>(events_.size()), timeouts);
     int saveErrno = errno;
     Timestamp now(Timestamp::now());

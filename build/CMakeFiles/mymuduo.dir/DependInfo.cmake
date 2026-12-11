@@ -9,6 +9,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/akerdi/prjs/learn/mymuduo/Channel.cpp" "CMakeFiles/mymuduo.dir/Channel.cpp.o" "gcc" "CMakeFiles/mymuduo.dir/Channel.cpp.o.d"
+  "/home/akerdi/prjs/learn/mymuduo/CurrentThread.cpp" "CMakeFiles/mymuduo.dir/CurrentThread.cpp.o" "gcc" "CMakeFiles/mymuduo.dir/CurrentThread.cpp.o.d"
   "/home/akerdi/prjs/learn/mymuduo/DefaultPoller.cpp" "CMakeFiles/mymuduo.dir/DefaultPoller.cpp.o" "gcc" "CMakeFiles/mymuduo.dir/DefaultPoller.cpp.o.d"
   "/home/akerdi/prjs/learn/mymuduo/EPollPoller.cpp" "CMakeFiles/mymuduo.dir/EPollPoller.cpp.o" "gcc" "CMakeFiles/mymuduo.dir/EPollPoller.cpp.o.d"
   "/home/akerdi/prjs/learn/mymuduo/EventLoop.cpp" "CMakeFiles/mymuduo.dir/EventLoop.cpp.o" "gcc" "CMakeFiles/mymuduo.dir/EventLoop.cpp.o.d"
@@ -16,6 +17,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/akerdi/prjs/learn/mymuduo/Logger.cpp" "CMakeFiles/mymuduo.dir/Logger.cpp.o" "gcc" "CMakeFiles/mymuduo.dir/Logger.cpp.o.d"
   "/home/akerdi/prjs/learn/mymuduo/Poller.cpp" "CMakeFiles/mymuduo.dir/Poller.cpp.o" "gcc" "CMakeFiles/mymuduo.dir/Poller.cpp.o.d"
   "/home/akerdi/prjs/learn/mymuduo/TcpServer.cpp" "CMakeFiles/mymuduo.dir/TcpServer.cpp.o" "gcc" "CMakeFiles/mymuduo.dir/TcpServer.cpp.o.d"
+  "/home/akerdi/prjs/learn/mymuduo/Thread.cpp" "CMakeFiles/mymuduo.dir/Thread.cpp.o" "gcc" "CMakeFiles/mymuduo.dir/Thread.cpp.o.d"
   "/home/akerdi/prjs/learn/mymuduo/Timestamp.cpp" "CMakeFiles/mymuduo.dir/Timestamp.cpp.o" "gcc" "CMakeFiles/mymuduo.dir/Timestamp.cpp.o.d"
   )
 

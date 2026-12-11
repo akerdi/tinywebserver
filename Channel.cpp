@@ -31,15 +31,11 @@ void Channel::tie(const std::shared_ptr<void>& obj) {
 
 void Channel::update() {
     // 通过channel 所属的eventloop, 调用poller 的相应方法, 注册fd的events 事件
-    // TODO
-    // add code...
-    // loop_->updateChannel(this);
+    loop_->updateChannel(this);
 }
 
 void Channel::remove() {
-    // TODO
-    // add code...
-    // loop_->removeChannel(this);
+    loop_->removeChannel(this);
 }
 
 void Channel::handleEvent(Timestamp receiveTime) {

@@ -7,6 +7,12 @@
 },
 {
   "directory": "/home/akerdi/prjs/learn/mymuduo/build",
+  "command": "/usr/bin/g++ -Dmymuduo_EXPORTS   -g -std=c++11 -g -fPIC -o CMakeFiles/mymuduo.dir/CurrentThread.cpp.o -c /home/akerdi/prjs/learn/mymuduo/CurrentThread.cpp",
+  "file": "/home/akerdi/prjs/learn/mymuduo/CurrentThread.cpp",
+  "output": "CMakeFiles/mymuduo.dir/CurrentThread.cpp.o"
+},
+{
+  "directory": "/home/akerdi/prjs/learn/mymuduo/build",
   "command": "/usr/bin/g++ -Dmymuduo_EXPORTS   -g -std=c++11 -g -fPIC -o CMakeFiles/mymuduo.dir/DefaultPoller.cpp.o -c /home/akerdi/prjs/learn/mymuduo/DefaultPoller.cpp",
   "file": "/home/akerdi/prjs/learn/mymuduo/DefaultPoller.cpp",
   "output": "CMakeFiles/mymuduo.dir/DefaultPoller.cpp.o"
@@ -46,6 +52,12 @@
   "command": "/usr/bin/g++ -Dmymuduo_EXPORTS   -g -std=c++11 -g -fPIC -o CMakeFiles/mymuduo.dir/TcpServer.cpp.o -c /home/akerdi/prjs/learn/mymuduo/TcpServer.cpp",
   "file": "/home/akerdi/prjs/learn/mymuduo/TcpServer.cpp",
   "output": "CMakeFiles/mymuduo.dir/TcpServer.cpp.o"
+},
+{
+  "directory": "/home/akerdi/prjs/learn/mymuduo/build",
+  "command": "/usr/bin/g++ -Dmymuduo_EXPORTS   -g -std=c++11 -g -fPIC -o CMakeFiles/mymuduo.dir/Thread.cpp.o -c /home/akerdi/prjs/learn/mymuduo/Thread.cpp",
+  "file": "/home/akerdi/prjs/learn/mymuduo/Thread.cpp",
+  "output": "CMakeFiles/mymuduo.dir/Thread.cpp.o"
 },
 {
   "directory": "/home/akerdi/prjs/learn/mymuduo/build",

@@ -3,6 +3,8 @@ file(REMOVE_RECURSE
   "/home/akerdi/prjs/learn/mymuduo/lib/libmymuduo.so"
   "CMakeFiles/mymuduo.dir/Channel.cpp.o"
   "CMakeFiles/mymuduo.dir/Channel.cpp.o.d"
+  "CMakeFiles/mymuduo.dir/CurrentThread.cpp.o"
+  "CMakeFiles/mymuduo.dir/CurrentThread.cpp.o.d"
   "CMakeFiles/mymuduo.dir/DefaultPoller.cpp.o"
   "CMakeFiles/mymuduo.dir/DefaultPoller.cpp.o.d"
   "CMakeFiles/mymuduo.dir/EPollPoller.cpp.o"
@@ -17,6 +19,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/mymuduo.dir/Poller.cpp.o.d"
   "CMakeFiles/mymuduo.dir/TcpServer.cpp.o"
   "CMakeFiles/mymuduo.dir/TcpServer.cpp.o.d"
+  "CMakeFiles/mymuduo.dir/Thread.cpp.o"
+  "CMakeFiles/mymuduo.dir/Thread.cpp.o.d"
   "CMakeFiles/mymuduo.dir/Timestamp.cpp.o"
   "CMakeFiles/mymuduo.dir/Timestamp.cpp.o.d"
 )
