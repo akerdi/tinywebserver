@@ -17,6 +17,26 @@
  * 还绑定了poller 返回的具体事件
  */
 
+
+
+
+/**
+ * Channel 确实不只是“管理 fd”那么简单。它叫 Channel（通道），而非 FdHandler，是因为它在 muduo 的 Reactor 模型中扮演的是事件传输与分发的“管道”角色，而非一个被动的句柄包装器。
+ *
+ * 为什么叫“通道”？
+从词源和计算机网络语境来看，Channel 的核心含义是“传递某物的媒介或途径”。在 muduo 中，这个“某物”就是 I/O 事件。
+
+Poller（如 EpollPoller）负责从内核“取回”哪些 fd 发生了事件，但它并不直接处理这些事件。Channel 是事件从 Poller 流向用户回调的必经之路：
+
+注册通道：你通过 Channel 的 enableReading() 等方法，把 fd 和感兴趣的事件“送入” Poller。
+
+事件回传：Poller 检测到事件后，将活跃的 Channel 指针返回给 EventLoop。
+
+分发出口：EventLoop 调用 Channel::handleEvent()，Channel 再根据实际发生的事件（revents_），调用预先绑定好的 readCallback_、writeCallback_ 等。
+
+因此，Channel 是连接底层 I/O 复用机制（Poller）与上层业务逻辑（TcpConnection、Acceptor 等）的双向通道：配置事件往下走，触发回调往上走。muduo 的注释也明确称之为 “A selectable I/O channel”。
+ */
+
 class EventLoop;
 // class Timestamp;
 
