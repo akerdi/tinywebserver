@@ -55,7 +55,7 @@ int main() {
     EventLoop loop;
     InetAddress addr(18000);
     EchoServer server(&loop, addr, "EchoServer-01");
-    server.start();
+    server.start(); // listen loopthread listenfd -> acceptChannel -> mainloop ->
     loop.loop();
 
     return 0;

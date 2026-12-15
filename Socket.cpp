@@ -24,8 +24,9 @@ void Socket::listen() {
 }
 int Socket::accept(InetAddress* peeraddr) {
     sockaddr_in addr{};
-    socklen_t len;
-    int connfd = ::accept(sockfd_, (sockaddr*)&addr, &len);
+    socklen_t len = sizeof(addr);
+    // int connfd = ::accept(sockfd_, (sockaddr*)&addr, &len);
+    int connfd = ::accept4(sockfd_, (sockaddr*)&addr, &len, SOCK_NONBLOCK|SOCK_CLOEXEC);
     if (connfd >= 0) {
         peeraddr->setSockAddrInet(addr);
     }
