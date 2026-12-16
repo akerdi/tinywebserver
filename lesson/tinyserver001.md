@@ -124,6 +124,10 @@ int WebServer::dealwithsignal(bool& timeout, bool& stop_server) {
 
 ![tinyserver](../.assets/tinyserver.png)
 
+当上方执行后, 变量 timeout / stop_server 对应变更. 当timeout 发生(SIGALRM), 则执行过期动作处理.
+
+当前服务可以实现timeout 的事件处理, 同时外部执行 **kill `pid ${server_name}`** 时, 接收到 SIGTERM 信号, 执行服务关闭任务.
+
 <!-- (../.assets/tinyserver.svg) -->
 
-[代码](../.assets/tinyserver/)
+[代码](../.assets/tinyserver/webserver/werbserver.cpp)
